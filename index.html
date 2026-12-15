@@ -2,93 +2,164 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Operations Manager board</title>
+<title>Jim SP Ops Board</title>
 <style>
-:root{--ink:#1f2933;--mut:#6b7785;--line:#e3e7ec;--bg:#f6f7f9;--card:#fff;--acc:#1d4ed8}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 10px}
-.sub{color:var(--mut);margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
-.hard{background:#fff7ed;border-color:#fed7aa}
-ol,ul{margin:0;padding-left:22px}li{margin:8px 0}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#eef1f5;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-select{font:inherit;padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:#fff}
-.p-Now{background:#fee2e2}.p-Next{background:#fef3c7}.p-Later{background:#e0e7ff}
-.s-Done{background:#dcfce7}
-.chk{list-style:none;padding:0}.chk li{display:flex;gap:10px;align-items:flex-start}
-.chk input{margin-top:6px;transform:scale(1.2)}.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
-.note{font-size:13px;color:var(--mut);margin-top:30px}
-@media(max-width:640px){th:nth-child(2),td:nth-child(2){display:none}}
-</style></head><body><main>
-<h1>Operations Manager board</h1>
-<p class="sub">Strategic Partners Team &middot; Jim Gray &middot; Updated Tue Dec 15, 2026</p>
-<div class="card hard"><strong>Two hard dates:</strong> Laura's radio recording (Fri 12/18) and the Flodesk newsletter (Wed 12/30). Everything else is ranked below.</div>
+:root{--ink:#1f2933;--mut:#6b7785;--line:#e3e7ec;--bg:#f6f7f9;--card:#fff;--acc:#1d4ed8;--one:#b91c1c}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:17px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px 0;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:19px;margin:0 8px 0 0;white-space:nowrap}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+nav button{font:inherit;font-size:16px;border:0;background:none;padding:10px 16px;border-bottom:3px solid transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+.arrows button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;cursor:pointer;margin-bottom:6px}
+.stamp{font-size:12.5px;color:var(--mut);white-space:nowrap;margin-bottom:6px}
+main{flex:1;min-height:0;position:relative}
+section{display:none;height:100%;overflow:auto;padding:22px 28px;max-width:1100px;margin:0 auto}
+section.on{display:block}
+h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.one{border:2px solid var(--one);background:#fff5f5;padding:20px 24px;margin-bottom:20px}
+.one .tag{display:inline-block;background:var(--one);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.one .big{font-size:28px;font-weight:700;line-height:1.2;margin:0 0 6px;color:var(--ink)}
+.one p{margin:0;color:#4b5563}.one p.big{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.three .card b{display:block;font-size:19px;margin-bottom:4px}
+.three .n{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.06em}
+.three p{margin:0;color:#4b5563;font-size:15.5px}
+.quick{font-size:15px;color:#4b5563}
+.quick b{color:var(--ink)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;gap:16px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.rows li:last-child{border:0}
+.rows .when{flex:0 0 150px;font-weight:600}
+.rows .who{flex:0 0 150px;font-weight:600}
+.rows .age{flex:0 0 90px;color:var(--mut);font-size:14px}
+.hot{color:var(--one)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td:first-child{font-weight:600;width:24%}
+select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.p-Now{background:#fee2e2}.p-Next{background:#fef3c7}.p-Later{background:#e0e7ff}.s-Done{background:#dcfce7}
+.chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.chk input{margin-top:7px;transform:scale(1.25)}.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.steps div{background:#eef2ff;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.steps b{display:block;color:var(--acc);font-size:12.5px;letter-spacing:.06em;margin-bottom:2px}
+.sub{color:var(--mut);font-size:14.5px;margin:8px 0 0}
+@media(max-width:760px){.three{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.rows li{flex-wrap:wrap}header{flex-wrap:wrap}}
+</style></head><body>
+<header>
+<h1>Jim SP Ops Board</h1>
+<nav id="nav"></nav>
+<div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
+<div class="stamp">Updated Tue Dec 15, 9:30 AM</div>
+</header>
+<main>
 
-<h2>This week, in order</h2>
-<div class="card"><ol>
-<li><b>Radio copy for Laura's Friday recording.</b> Tue: ask the station for past copy and good examples. Wed: draft two or three versions. Thu: Laura edits. Fri 12/18: record.</li>
-<li><b>Recruiter.ai operator training (Wed 12/16, 1:00 PM ET).</b> Fastest way to start the recruiting pipeline. The Place calendar lists 6:00 PM, which looks like UTC, so verify.</li>
-<li><b>Laura's answers from Monday's email.</b> Top priorities for me, KPIs for the role, a weekly KPI meeting day and time. Follow up Thursday if no reply.</li>
-<li><b>Legends 102.7 outreach to Mark Shuttleworth.</b> Laura asked for it this week. Confirm whether it is the same station as the radio recording and handle both in one conversation.</li>
-</ol><p class="sub" style="margin:10px 0 0"><b>On deck, due Wed 12/30:</b> Flodesk monthly newsletter. Finish the draft and get Laura's OK to send from her account.</p></div>
+<section data-tab="Today">
+<div class="card one"><span class="tag">THE ONE</span>
+<p class="big">Get Laura's radio copy moving: past scripts and station numbers from Sarah.</p>
+<p>Recording is Fri 12/18, 2:30 PM. Drafts Wed, Laura edits Thu. Nothing else matters if this stalls.</p></div>
+<h2>Then these three</h2>
+<div class="three">
+<div class="card"><span class="n">1 &middot; 1:00 PM</span><b>Homes.com meeting</b><p>Zoom link is in your inbox.</p></div>
+<div class="card"><span class="n">2 &middot; 2:00 PM</span><b>Real Estate Planner Hive orientation</b><p>Laura's portal info is in your inbox.</p></div>
+<div class="card"><span class="n">3 &middot; Before 1:00 PM Wed</span><b>Chase Laura for Recruiter.ai admin access</b><p>Asked Dec 8. It blocks setting up the campaign.</p></div>
+</div>
+<p class="quick"><b>Quick hits:</b> approve Laura's access request for the Market Stats deck &middot; look at the Google password-breach alert on operations@.</p>
+</section>
 
-<h2>Project board</h2>
-<p class="sub">Now = hard date or Laura asked. Next = waits until Laura confirms priorities. Later = needs the data foundation first. Dropdowns save in this browser only.</p>
-<table id="proj"><thead><tr><th>Project</th><th>Why it matters</th><th>Next action</th><th>Priority</th><th>Status</th></tr></thead><tbody>
-</tbody></table>
-<p class="sub" style="margin-top:8px">Production numbers and the closings dashboard can share one data build: a single Brivity export feeding both.</p>
-
-<h2>Success list</h2>
-<p class="sub">Draft from what Jim has said he wants. Laura confirms or replaces it.</p>
-<div class="card"><ul>
-<li>The team has a working recruiting pipeline for experienced and new agents.</li>
-<li>Every listing gets a video, made in a repeatable way.</li>
-<li>Production numbers, leading and lagging, are visible without anyone building them by hand.</li>
-<li>Closings are tracked from contract to close in one dashboard.</li>
-<li>The client referral club (Perk Your Sphere) is live in 2027.</li>
-<li>AI assistants cover the jobs that eat the most time.</li>
-<li>Jim's week is calendared (Perfect Week) around Laura's priorities.</li>
+<section data-tab="This week">
+<h2>Dates that don't move</h2>
+<div class="card"><ul class="rows">
+<li><span class="when">Tue 12/15</span><span>1:00 PM Homes.com meeting &middot; 2:00 PM Real Estate Planner Hive orientation</span></li>
+<li><span class="when">Wed 12/16</span><span>1:00 PM Brivity Recruiter "How To" training. Radio drafts due.</span></li>
+<li><span class="when">Thu 12/17</span><span>Laura edits the radio copy. Follow up on Monday's questions if no reply.</span></li>
+<li><span class="when hot">Fri 12/18</span><span><b>2:30&ndash;3:30 PM Legends promo recording.</b></span></li>
+<li><span class="when">Wed 12/30</span><span>Flodesk newsletter goes out (Laura's account).</span></li>
+<li><span class="when">Jan 22, 2027</span><span>Day 30 of the Place review: final "How We Use PLACE" report.</span></li>
 </ul></div>
+</section>
 
+<section data-tab="Waiting on">
+<h2>Stalled until someone answers</h2>
+<div class="card"><ul class="rows">
+<li><span class="who">Sarah (Legends)</span><span>Station demographics and past scripts for the radio copy.</span></li>
+<li><span class="who">Laura</span><span>Recruiter.ai admin access. Asked Dec 8.</span></li>
+<li><span class="who">Laura</span><span>Monday's questions: my top priorities, role KPIs, weekly KPI meeting time.</span></li>
+<li><span class="who">Laura</span><span>Reaction to the First Blush CRM Audit sent Dec 7.</span></li>
+<li><span class="who">Laura</span><span>Sign-off on the referral club plan and market report PDFs.</span></li>
+</ul></div>
+<p class="sub">If one of these stays stuck, it can become the real One.</p>
+</section>
+
+<section data-tab="Projects">
+<table id="proj"><thead><tr><th>Project</th><th>Next action</th><th>Priority</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p class="sub">Now = hard date or Laura asked. Next = after Laura confirms priorities. Later = needs the data foundation first. Dropdowns save in this browser only.</p>
+</section>
+
+<section data-tab="Success">
+<h2>What success looks like (draft, Laura confirms)</h2>
+<div class="card"><ul class="chk" id="succ"></ul></div>
+</section>
+
+<section data-tab="Rhythm">
 <h2>Daily rhythm</h2>
-<div class="card"><ul>
-<li>Evening: set tomorrow's priorities with the Daily Priorities Template.</li>
-<li>Morning: 10-minute Place homepage check.</li>
-<li>Midday: that day's Place review item or Ops Model course item.</li>
-<li>End of shift: Place review email and the daily report to Laura.</li>
+<div class="card"><ul class="rows">
+<li><span class="when">Evening</span><span>Set tomorrow's priorities: the One, then the Three.</span></li>
+<li><span class="when">Morning</span><span>Say "morning": inbox down to 10, Today tab filled in. 10-minute Place homepage check.</span></li>
+<li><span class="when">Midday</span><span>That day's Place review item or Ops Model course item.</span></li>
+<li><span class="when">End of shift</span><span>Place review email and the daily report to Laura.</span></li>
 </ul></div>
+<div class="steps">
+<div><b>1 SCORECARD</b>KPIs you can see</div>
+<div><b>2 SUCCESS PLAN</b>KPIs in your role</div>
+<div><b>3 ALIGN</b>Agree with Laura</div>
+<div><b>4 PERFECT WEEK</b>Calendar it</div>
+<div><b>5 DAILY PLAN</b>Time blocks, batching</div>
+</div>
+<p class="sub">The five steps of Place's Operations Priorities &amp; Time Management System (course Episodes 2 to 7).</p>
+</section>
 
-<h2>Parking lot</h2>
+<section data-tab="Parking">
+<h2>Not today</h2>
 <div class="card"><ul class="chk" id="park"></ul></div>
-<p class="note">Checkboxes and dropdowns are saved in this browser only. The source of truth for edits is the Claude doc.</p>
+</section>
+
 </main>
-<p style="text-align:center;color:#888;font-size:12px;margin:24px 0">Last updated Tue Dec 15, 2026</p>
 <script>
 const proj=[
-["Radio copy for Laura","Laura records Fri 12/18, and good copy takes drafts plus her edits","Ask the station for past copy and good examples today; draft two or three versions by Wed","Now","Not started"],
-["Place 30-day review and Ops Model course","Laura's requirement; final report due 1/22/2027","Daily review email; Ops Model Weeks 1 and 2 are on the calendar","Now","In progress"],
-["Recruiting pipeline","The team has zero pipeline right now","Attend the Recruiter.ai training Wed; get Administrator and Recruiter.ai access; fix the 6 PM time in the campaign plan PDF to 1:00 PM ET","Now","In progress"],
-["Listing video","40 to 60 listings a year, video on every one","Test the same stills in Canva video and Higgsfield; get original-quality footage from Laura's phone into Drive","Next","In progress"],
-["Perk Your Sphere","2027 client referral club; the plan is written","Send Laura the plan for sign-off; pick the club name; Starbucks gift card is the decided reward","Next","In progress"],
-["Production numbers, leading and lagging","The team cannot see its pipeline, and Laura needs numbers to coach from","Settle the KPI list with Laura first (course Episode 2), then Brivity CSV to Supabase to a dashboard","Next","Not started"],
-["Closings dashboard","Closing tracking is a known problem","Same data build as the row above; capture sale price, closing details and loan data in Brivity at close","Next","Not started"],
-["AI assistant roster","Decide which jobs get an assistant before building any","Keep a running list; candidates so far: Perk Your Sphere, closings, reports, listing marketing, recruiting","Later","Not started"]];
-const park=["Subscribe to Laura's calendar and the team calendar","Send DOS the 22.5-hour CE certificate (personal) by 1/7/2027; reminder is set for 12/22","Decide which Drive folders to copy: six, leaving Contracts for Raine, or all seven","Confirm Raine's WhatsApp number","Confirm the Feb 8 grant date and who gets the team meeting follow-up email (draft is unsent)","Send Laura the corrected market report PDFs or the Drive deck link","Settle Brighton 275 vs 274 and the absorption-rate wording in the deck footnote","Check Sent, then send or delete the unsent Daily Report draft for Fri 12/11","Listing video: closing-card phone number and the music license"];
-const K="opsboard.v1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+["Radio copy for Laura","Past scripts and station numbers from Sarah; draft two or three versions by Wed","Now","In progress"],
+["Place review + Ops Model course","Daily review email; course Weeks 1 and 2 are on the calendar","Now","In progress"],
+["Recruiting pipeline","Recruiter.ai training Wed 1 PM; get admin access; fix the campaign plan time","Now","In progress"],
+["Listing video","Canva vs Higgsfield test; original-quality footage from Laura's phone into Drive","Next","In progress"],
+["Perk Your Sphere","Send Laura the plan; pick the club name (Starbucks card is the reward)","Next","In progress"],
+["Production numbers","Settle the KPI list with Laura, then Brivity CSV to Supabase to a dashboard","Next","Not started"],
+["Closings dashboard","Same data build; capture sale price, closing and loan data at close","Next","Not started"],
+["AI assistant roster","Keep a running list before building any","Later","Not started"]];
+const succ=["A working recruiting pipeline for experienced and new agents","Every listing gets a video, made the same way each time","Production numbers, leading and lagging, visible without hand-building","Closings tracked contract to close in one dashboard","Client referral club (Perk Your Sphere) live in 2027","AI assistants cover the jobs that eat the most time","My week is calendared (Perfect Week) around Laura's priorities"];
+const park=["Subscribe to Laura's calendar and the team calendar","Send DOS the 22.5-hour CE certificate (personal) by 1/7/2027; reminder set for 12/22","Decide which Drive folders to copy: six, leaving Contracts for Raine, or all seven","Confirm Raine's WhatsApp number","Confirm the Feb 8 grant date and who gets the team meeting follow-up email (draft unsent)","Send Laura the corrected market report PDFs or the Drive deck link","Settle Brighton 275 vs 274 and the absorption-rate wording in the deck footnote","Check Sent, then send or delete the unsent Daily Report draft for Fri 12/11","Listing video: closing-card phone number and the music license"];
+const K="opsboard.v2";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const P=["Now","Next","Later"],S=["Not started","In progress","Waiting on someone","Done"];
-const tb=document.querySelector("#proj tbody");
 function sel(opts,val,key,cls){const s=document.createElement("select");opts.forEach(o=>{const e=document.createElement("option");e.textContent=o;if(o===val)e.selected=true;s.appendChild(e)});
-const paint=()=>{s.className=(cls||"")+(cls?s.value.split(" ")[0]:"")+(s.value==="Done"?" s-Done":"")};paint();
+const paint=()=>{s.className=(cls?cls+s.value.split(" ")[0]:"")+(s.value==="Done"?" s-Done":"")};paint();
 s.onchange=()=>{st[key]=s.value;save();paint()};return s}
+const tb=document.querySelector("#proj tbody");
 proj.forEach((r,i)=>{const tr=document.createElement("tr");
-[0,1,2].forEach(j=>{const td=document.createElement("td");td.textContent=r[j];if(j==0)td.style.fontWeight=600;tr.appendChild(td)});
-const a=document.createElement("td");a.appendChild(sel(P,st["p"+i]||r[3],"p"+i,"p-"));tr.appendChild(a);
-const b=document.createElement("td");b.appendChild(sel(S,st["s"+i]||r[4],"s"+i,""));tr.appendChild(b);tb.appendChild(tr)});
-const ul=document.getElementById("park");
-park.forEach((t,i)=>{const li=document.createElement("li");const c=document.createElement("input");c.type="checkbox";c.checked=!!st["c"+i];
-c.onchange=()=>{st["c"+i]=c.checked;save()};const sp=document.createElement("span");sp.textContent=t;li.append(c,sp);ul.appendChild(li)});
+[0,1].forEach(j=>{const td=document.createElement("td");td.textContent=r[j];tr.appendChild(td)});
+const a=document.createElement("td");a.appendChild(sel(P,st["p"+i]||r[2],"p"+i,"p-"));tr.appendChild(a);
+const b=document.createElement("td");b.appendChild(sel(S,st["s"+i]||r[3],"s"+i,""));tr.appendChild(b);tb.appendChild(tr)});
+function checks(id,arr,pre){const ul=document.getElementById(id);arr.forEach((t,i)=>{const li=document.createElement("li");const c=document.createElement("input");c.type="checkbox";c.checked=!!st[pre+i];
+c.onchange=()=>{st[pre+i]=c.checked;save()};const sp=document.createElement("span");sp.textContent=t;li.append(c,sp);ul.appendChild(li)})}
+checks("park",park,"c");checks("succ",succ,"u");
+const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");let cur=0;
+secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.tab;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){cur=(i+secs.length)%secs.length;secs.forEach((s,j)=>s.classList.toggle("on",j===cur));[...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));try{history.replaceState(null,"","#"+encodeURIComponent(secs[cur].dataset.tab))}catch(e){}}
+document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const h=decodeURIComponent(location.hash.slice(1));go(Math.max(0,secs.findIndex(s=>s.dataset.tab===h)));
 </script></body></html>
