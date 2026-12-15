@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Operations Manager board</title>
+<style>
+:root{--ink:#1f2933;--mut:#6b7785;--line:#e3e7ec;--bg:#f6f7f9;--card:#fff;--acc:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 10px}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.hard{background:#fff7ed;border-color:#fed7aa}
+ol,ul{margin:0;padding-left:22px}li{margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1f5;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+select{font:inherit;padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.p-Now{background:#fee2e2}.p-Next{background:#fef3c7}.p-Later{background:#e0e7ff}
+.s-Done{background:#dcfce7}
+.chk{list-style:none;padding:0}.chk li{display:flex;gap:10px;align-items:flex-start}
+.chk input{margin-top:6px;transform:scale(1.2)}.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:30px}
+@media(max-width:640px){th:nth-child(2),td:nth-child(2){display:none}}
+</style></head><body><main>
+<h1>Operations Manager board</h1>
+<p class="sub">Strategic Partners Team &middot; Jim Gray &middot; Updated Tue Dec 15, 2026</p>
+<div class="card hard"><strong>Two hard dates:</strong> Laura's radio recording (Fri 12/18) and the Flodesk newsletter (Wed 12/30). Everything else is ranked below.</div>
+
+<h2>This week, in order</h2>
+<div class="card"><ol>
+<li><b>Radio copy for Laura's Friday recording.</b> Tue: ask the station for past copy and good examples. Wed: draft two or three versions. Thu: Laura edits. Fri 12/18: record.</li>
+<li><b>Recruiter.ai operator training (Wed 12/16, 1:00 PM ET).</b> Fastest way to start the recruiting pipeline. The Place calendar lists 6:00 PM, which looks like UTC, so verify.</li>
+<li><b>Laura's answers from Monday's email.</b> Top priorities for me, KPIs for the role, a weekly KPI meeting day and time. Follow up Thursday if no reply.</li>
+<li><b>Legends 102.7 outreach to Mark Shuttleworth.</b> Laura asked for it this week. Confirm whether it is the same station as the radio recording and handle both in one conversation.</li>
+</ol><p class="sub" style="margin:10px 0 0"><b>On deck, due Wed 12/30:</b> Flodesk monthly newsletter. Finish the draft and get Laura's OK to send from her account.</p></div>
+
+<h2>Project board</h2>
+<p class="sub">Now = hard date or Laura asked. Next = waits until Laura confirms priorities. Later = needs the data foundation first. Dropdowns save in this browser only.</p>
+<table id="proj"><thead><tr><th>Project</th><th>Why it matters</th><th>Next action</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+</tbody></table>
+<p class="sub" style="margin-top:8px">Production numbers and the closings dashboard can share one data build: a single Brivity export feeding both.</p>
+
+<h2>Success list</h2>
+<p class="sub">Draft from what Jim has said he wants. Laura confirms or replaces it.</p>
+<div class="card"><ul>
+<li>The team has a working recruiting pipeline for experienced and new agents.</li>
+<li>Every listing gets a video, made in a repeatable way.</li>
+<li>Production numbers, leading and lagging, are visible without anyone building them by hand.</li>
+<li>Closings are tracked from contract to close in one dashboard.</li>
+<li>The client referral club (Perk Your Sphere) is live in 2027.</li>
+<li>AI assistants cover the jobs that eat the most time.</li>
+<li>Jim's week is calendared (Perfect Week) around Laura's priorities.</li>
+</ul></div>
+
+<h2>Daily rhythm</h2>
+<div class="card"><ul>
+<li>Evening: set tomorrow's priorities with the Daily Priorities Template.</li>
+<li>Morning: 10-minute Place homepage check.</li>
+<li>Midday: that day's Place review item or Ops Model course item.</li>
+<li>End of shift: Place review email and the daily report to Laura.</li>
+</ul></div>
+
+<h2>Parking lot</h2>
+<div class="card"><ul class="chk" id="park"></ul></div>
+<p class="note">Checkboxes and dropdowns are saved in this browser only. The source of truth for edits is the Claude doc.</p>
+</main>
+<script>
+const proj=[
+["Radio copy for Laura","Laura records Fri 12/18, and good copy takes drafts plus her edits","Ask the station for past copy and good examples today; draft two or three versions by Wed","Now","Not started"],
+["Place 30-day review and Ops Model course","Laura's requirement; final report due 1/22/2027","Daily review email; Ops Model Weeks 1 and 2 are on the calendar","Now","In progress"],
+["Recruiting pipeline","The team has zero pipeline right now","Attend the Recruiter.ai training Wed; get Administrator and Recruiter.ai access; fix the 6 PM time in the campaign plan PDF to 1:00 PM ET","Now","In progress"],
+["Listing video","40 to 60 listings a year, video on every one","Test the same stills in Canva video and Higgsfield; get original-quality footage from Laura's phone into Drive","Next","In progress"],
+["Perk Your Sphere","2027 client referral club; the plan is written","Send Laura the plan for sign-off; pick the club name; Starbucks gift card is the decided reward","Next","In progress"],
+["Production numbers, leading and lagging","The team cannot see its pipeline, and Laura needs numbers to coach from","Settle the KPI list with Laura first (course Episode 2), then Brivity CSV to Supabase to a dashboard","Next","Not started"],
+["Closings dashboard","Closing tracking is a known problem","Same data build as the row above; capture sale price, closing details and loan data in Brivity at close","Next","Not started"],
+["AI assistant roster","Decide which jobs get an assistant before building any","Keep a running list; candidates so far: Perk Your Sphere, closings, reports, listing marketing, recruiting","Later","Not started"]];
+const park=["Subscribe to Laura's calendar and the team calendar","Send DOS the 22.5-hour CE certificate (personal) by 1/7/2027; reminder is set for 12/22","Decide which Drive folders to copy: six, leaving Contracts for Raine, or all seven","Confirm Raine's WhatsApp number","Confirm the Feb 8 grant date and who gets the team meeting follow-up email (draft is unsent)","Send Laura the corrected market report PDFs or the Drive deck link","Settle Brighton 275 vs 274 and the absorption-rate wording in the deck footnote","Check Sent, then send or delete the unsent Daily Report draft for Fri 12/11","Listing video: closing-card phone number and the music license"];
+const K="opsboard.v1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const P=["Now","Next","Later"],S=["Not started","In progress","Waiting on someone","Done"];
+const tb=document.querySelector("#proj tbody");
+function sel(opts,val,key,cls){const s=document.createElement("select");opts.forEach(o=>{const e=document.createElement("option");e.textContent=o;if(o===val)e.selected=true;s.appendChild(e)});
+const paint=()=>{s.className=(cls||"")+(cls?s.value.split(" ")[0]:"")+(s.value==="Done"?" s-Done":"")};paint();
+s.onchange=()=>{st[key]=s.value;save();paint()};return s}
+proj.forEach((r,i)=>{const tr=document.createElement("tr");
+[0,1,2].forEach(j=>{const td=document.createElement("td");td.textContent=r[j];if(j==0)td.style.fontWeight=600;tr.appendChild(td)});
+const a=document.createElement("td");a.appendChild(sel(P,st["p"+i]||r[3],"p"+i,"p-"));tr.appendChild(a);
+const b=document.createElement("td");b.appendChild(sel(S,st["s"+i]||r[4],"s"+i,""));tr.appendChild(b);tb.appendChild(tr)});
+const ul=document.getElementById("park");
+park.forEach((t,i)=>{const li=document.createElement("li");const c=document.createElement("input");c.type="checkbox";c.checked=!!st["c"+i];
+c.onchange=()=>{st["c"+i]=c.checked;save()};const sp=document.createElement("span");sp.textContent=t;li.append(c,sp);ul.appendChild(li)});
+</script></body></html>
