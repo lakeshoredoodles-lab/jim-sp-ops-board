@@ -14,7 +14,7 @@ nav{display:flex;gap:2px;flex:1;overflow-x:auto}
 nav button{font:inherit;font-size:16px;border:0;background:none;padding:10px 16px;border-bottom:3px solid transparent;color:var(--mut);cursor:pointer;white-space:nowrap}
 nav button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
 .arrows button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;cursor:pointer;margin-bottom:6px}
-.stamp{font-size:12.5px;color:var(--mut);white-space:nowrap;margin-bottom:6px}
+.prbtn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;cursor:pointer;margin-bottom:6px}.stamp{font-size:12.5px;color:var(--mut);white-space:nowrap;margin-bottom:6px}
 main{flex:1;min-height:0;position:relative}
 section{display:none;height:100%;overflow:auto;padding:22px 28px;max-width:1100px;margin:0 auto}
 section.on{display:block}
@@ -50,11 +50,14 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 .steps a{color:var(--acc)}.steps b{display:block;color:var(--acc);font-size:12.5px;letter-spacing:.06em;margin-bottom:2px}
 .sub{color:var(--mut);font-size:14.5px;margin:8px 0 0}
 @media(max-width:760px){.three{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.rows li{flex-wrap:wrap}header{flex-wrap:wrap}}
+@media print{@page{margin:.6in}body{display:block;background:#fff;font-size:14px;height:auto}html{height:auto}header nav,.arrows,#pr{display:none}header{border:0;padding:0 0 8px}main{position:static}section{display:none!important}section.on{display:block!important;height:auto;overflow:visible;padding:0;max-width:none}.card,.one{break-inside:avoid}.three{gap:10px}a{color:inherit;text-decoration:none}.ptitle{display:block!important}}
+.ptitle{display:none;font-size:20px;font-weight:700;margin:0 0 12px}
 </style></head><body>
 <header>
 <h1>Jim SP Ops Board</h1>
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
+<button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
 <div class="stamp">Updated Tue Dec 15, 9:45 AM</div>
 </header>
 <main>
@@ -161,6 +164,8 @@ checks("park",park,"c");checks("succ",succ,"u");
 const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");let cur=0;
 secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.tab;b.onclick=()=>go(i);nav.appendChild(b)});
 function go(i){cur=(i+secs.length)%secs.length;secs.forEach((s,j)=>s.classList.toggle("on",j===cur));[...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));try{history.replaceState(null,"","#"+encodeURIComponent(secs[cur].dataset.tab))}catch(e){}}
+document.getElementById("pr").onclick=()=>window.print();
+secs.forEach(x=>{const t=document.createElement("div");t.className="ptitle";t.textContent="Jim SP Ops Board: "+x.dataset.tab+" ("+document.querySelector(".stamp").textContent+")";x.prepend(t)});
 document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const h=decodeURIComponent(location.hash.slice(1));go(Math.max(0,secs.findIndex(s=>s.dataset.tab===h)));
