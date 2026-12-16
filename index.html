@@ -58,7 +58,7 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
 <button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
-<div class="stamp">Updated Wed Dec 16, 11:30 AM</div>
+<div class="stamp">Updated Wed Dec 16, 11:40 AM</div>
 </header>
 <main>
 
@@ -173,6 +173,11 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 <h2>Not today</h2>
 <div class="card"><ul class="chk" id="park"></ul></div>
 </section>
+<section data-tab="Done">
+<h2>Finished, kept for reference</h2>
+<div class="card"><ul class="chk" id="done"></ul></div>
+<p class="sub">Checked-off Parking items land here with the date. Uncheck one to send it back. Projects marked Done show here too.</p>
+</section>
 
 </main>
 <script>
@@ -212,9 +217,19 @@ const box=tb.closest("section");const sb=box.getBoundingClientRect();if(y<sb.top
 const up=()=>{tr.classList.remove("drag");window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);saveOrder()};
 window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)})});
 renum();
+const doneSeed=[["Sent Legends the Hearthstone promo offer","12/16"],["Sent Legends the data points and three radio scripts for Laura (Laura copied)","12/16"],["Cleared 28 old 2023 drafts from operations@","12/16"]];
+function today(){const d=new Date();return (d.getMonth()+1)+"/"+d.getDate()}
+function renderLists(){const ul=document.getElementById("park"),dn=document.getElementById("done");ul.innerHTML="";dn.innerHTML="";
+park.forEach((t,i)=>{const on=!!st["c"+i];const li=document.createElement("li");const c=document.createElement("input");c.type="checkbox";c.checked=on;
+c.onchange=()=>{st["c"+i]=c.checked;if(c.checked)st["d"+i]=today();else delete st["d"+i];save();renderLists()};
+const sp=document.createElement("span");sp.textContent=t;li.append(c,sp);
+if(on){const d=document.createElement("span");d.className="sub";d.textContent="  done "+(st["d"+i]||"(date not recorded)");li.appendChild(d);dn.appendChild(li)}else ul.appendChild(li)});
+names.forEach(n=>{const v=st["s:"+n];if(v==="Done"){const li=document.createElement("li");const sp=document.createElement("span");sp.textContent="\u2713 Project: "+n;li.appendChild(sp);dn.appendChild(li)}});
+doneSeed.forEach(x=>{const li=document.createElement("li");const sp=document.createElement("span");sp.textContent="\u2713 "+x[0]+"  ("+x[1]+")";li.appendChild(sp);dn.appendChild(li)});
+if(!ul.children.length){const li=document.createElement("li");li.textContent="Nothing parked.";ul.appendChild(li)}}
 function checks(id,arr,pre){const ul=document.getElementById(id);arr.forEach((t,i)=>{const li=document.createElement("li");const c=document.createElement("input");c.type="checkbox";c.checked=!!st[pre+i];
 c.onchange=()=>{st[pre+i]=c.checked;save()};const sp=document.createElement("span");sp.textContent=t;li.append(c,sp);ul.appendChild(li)})}
-checks("park",park,"c");checks("succ",succ,"u");
+renderLists();checks("succ",succ,"u");
 const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");let cur=0;
 secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.tab;b.onclick=()=>go(i);nav.appendChild(b)});
 function go(i){cur=(i+secs.length)%secs.length;secs.forEach((s,j)=>s.classList.toggle("on",j===cur));[...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));try{history.replaceState(null,"","#"+encodeURIComponent(secs[cur].dataset.tab))}catch(e){}}
