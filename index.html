@@ -40,7 +40,7 @@ h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-td:first-child{font-weight:600;width:24%}
+.hn{width:64px;white-space:nowrap}.grip{cursor:grab;touch-action:none;user-select:none;color:var(--mut);font-size:20px;padding:0 8px 0 2px;display:inline-block}.num{font-weight:700;color:var(--acc)}tr.drag{background:#eef4ff;box-shadow:0 2px 10px rgba(0,0,0,.15)}tr.drag .grip{cursor:grabbing}td:first-child{font-weight:600}td:nth-child(2){font-weight:600;width:24%}
 select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .p-Now{background:#fee2e2}.p-Next{background:#fef3c7}.p-Later{background:#e0e7ff}.s-Done{background:#dcfce7}
 .chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
@@ -50,7 +50,7 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 .steps a{color:var(--acc)}.steps b{display:block;color:var(--acc);font-size:12.5px;letter-spacing:.06em;margin-bottom:2px}
 .sub{color:var(--mut);font-size:14.5px;margin:8px 0 0}
 @media(max-width:760px){.three{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.rows li{flex-wrap:wrap}header{flex-wrap:wrap}}
-@media print{@page{margin:.6in}body{display:block;background:#fff;font-size:14px;height:auto}html{height:auto}header nav,.arrows,#pr{display:none}header{border:0;padding:0 0 8px}main{position:static}section{display:none!important}section.on{display:block!important;height:auto;overflow:visible;padding:0;max-width:none}.card,.one{break-inside:avoid}.three{gap:10px}a{color:inherit;text-decoration:none}.ptitle{display:block!important}}
+@media print{@page{margin:.6in}body{display:block;background:#fff;font-size:14px;height:auto}html{height:auto}header nav,.arrows,#pr,.grip{display:none}header{border:0;padding:0 0 8px}main{position:static}section{display:none!important}section.on{display:block!important;height:auto;overflow:visible;padding:0;max-width:none}.card,.one{break-inside:avoid}.three{gap:10px}a{color:inherit;text-decoration:none}.ptitle{display:block!important}}
 .ptitle{display:none;font-size:20px;font-weight:700;margin:0 0 12px}
 </style></head><body>
 <header>
@@ -58,7 +58,7 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
 <button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
-<div class="stamp">Updated Tue Dec 15, 11:00 AM</div>
+<div class="stamp">Updated Wed Dec 16, 7:45 AM</div>
 </header>
 <main>
 
@@ -102,8 +102,8 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 </section>
 
 <section data-tab="Projects">
-<table id="proj"><thead><tr><th>Project</th><th>Next action</th><th>Priority</th><th>Status</th></tr></thead><tbody></tbody></table>
-<p class="sub">Now = hard date or Laura asked. Next = after Laura confirms priorities. Later = needs the data foundation first. Dropdowns save in this browser only.</p>
+<table id="proj"><thead><tr><th class="hn">#</th><th>Project</th><th>Next action</th><th>Priority</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p class="sub">Now = hard date or Laura asked. Next = after Laura confirms priorities. Later = needs the data foundation first. Drag the dots to put projects in priority order. Order and dropdowns save in this browser only.</p>
 </section>
 
 <section data-tab="Success">
@@ -138,7 +138,7 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 </main>
 <script>
 const proj=[
-["Closing process rebuild","Today it is double entry (Brivity and Command) and manual emails; Brivity money reports are wrong","Watch Raine's Loom, map every step, then pick what to automate first","Now","Not started"],
+["Closing process rebuild","Today it is double entry (Brivity and Command) and manual emails; Brivity money reports are wrong. Watch Raine's Loom, map every step, then pick what to automate first","Now","Not started"],
 ["Radio copy for Laura","Past scripts and station numbers from Sarah; draft two or three versions by Wed","Now","In progress"],
 ["Place review + Ops Model course","Daily review email; course Weeks 1 and 2 are on the calendar","Now","In progress"],
 ["Recruiting pipeline","Recruiter.ai training Wed 1 PM; get admin access; fix the campaign plan time","Now","In progress"],
@@ -156,10 +156,23 @@ function sel(opts,val,key,cls){const s=document.createElement("select");opts.for
 const paint=()=>{s.className=(cls?cls+s.value.split(" ")[0]:"")+(s.value==="Done"?" s-Done":"")};paint();
 s.onchange=()=>{st[key]=s.value;save();paint()};return s}
 const tb=document.querySelector("#proj tbody");
-proj.forEach((r,i)=>{const tr=document.createElement("tr");
+const names=proj.map(r=>r[0]);
+let order=(Array.isArray(st.order)?st.order.filter(n=>names.includes(n)):[]);names.forEach(n=>{if(!order.includes(n))order.push(n)});
+function renum(){[...tb.children].forEach((tr,k)=>{tr.querySelector(".num").textContent=k+1})}
+function saveOrder(){order=[...tb.children].map(tr=>tr.dataset.name);st.order=order;save();renum()}
+order.forEach(n=>{const i=names.indexOf(n),r=proj[i];const tr=document.createElement("tr");tr.dataset.name=n;
+const h=document.createElement("td");h.className="hn";const g=document.createElement("span");g.className="grip";g.textContent="\u2807";g.title="Drag to reorder";const nu=document.createElement("span");nu.className="num";h.append(g,nu);tr.appendChild(h);
 [0,1].forEach(j=>{const td=document.createElement("td");td.textContent=r[j];tr.appendChild(td)});
-const a=document.createElement("td");a.appendChild(sel(P,st["p"+i]||r[2],"p"+i,"p-"));tr.appendChild(a);
-const b=document.createElement("td");b.appendChild(sel(S,st["s"+i]||r[3],"s"+i,""));tr.appendChild(b);tb.appendChild(tr)});
+const pk="p:"+n,sk="s:"+n;
+const a=document.createElement("td");a.appendChild(sel(P,st[pk]||st["p"+i]||r[2],pk,"p-"));tr.appendChild(a);
+const b=document.createElement("td");b.appendChild(sel(S,st[sk]||st["s"+i]||r[3],sk,""));tr.appendChild(b);tb.appendChild(tr);
+g.addEventListener("pointerdown",e=>{e.preventDefault();tr.classList.add("drag");
+const mv=ev=>{const y=ev.clientY;const rows=[...tb.children].filter(x=>x!==tr);let before=null;for(const x of rows){const b=x.getBoundingClientRect();if(y<b.top+b.height/2){before=x;break}}
+if(before!==tr.nextSibling)tb.insertBefore(tr,before);
+const box=tb.closest("section");const sb=box.getBoundingClientRect();if(y<sb.top+40)box.scrollTop-=14;else if(y>sb.bottom-40)box.scrollTop+=14};
+const up=()=>{tr.classList.remove("drag");window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);saveOrder()};
+window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)})});
+renum();
 function checks(id,arr,pre){const ul=document.getElementById(id);arr.forEach((t,i)=>{const li=document.createElement("li");const c=document.createElement("input");c.type="checkbox";c.checked=!!st[pre+i];
 c.onchange=()=>{st[pre+i]=c.checked;save()};const sp=document.createElement("span");sp.textContent=t;li.append(c,sp);ul.appendChild(li)})}
 checks("park",park,"c");checks("succ",succ,"u");
