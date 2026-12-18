@@ -73,6 +73,9 @@ nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;backgroun
 .nbb{background:#fff;color:var(--acc);border-radius:999px;padding:2px 9px;font-size:13px}
 .arrows{display:flex;gap:6px;padding:10px 14px 0}.arrows button{margin:0}.prbtn{margin:0 14px}.stamp{padding:6px 14px 0;white-space:normal}
 @media(max-width:760px){body{flex-direction:column}header{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}header h1{padding:0}nav{flex-direction:row;overflow-x:auto;flex:1 1 100%}nav button{white-space:nowrap}.nbp{margin-bottom:0}}
+.ob-f{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;align-items:center;margin-bottom:12px}.ob-f>b{font-size:13px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}.ob-f .ob-chips{margin:0}.ob-f input[type=date],.ob-f select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}.ob-f .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ob-cnt{font-size:14px;color:var(--mut);margin:0 0 8px}.ob-clr{font:inherit;font-size:14px;border:0;background:none;color:var(--acc);cursor:pointer;padding:0 0 0 8px;text-decoration:underline}
+@media(max-width:760px){.ob-f{grid-template-columns:1fr}}
+@media print{.ob-f,.ob-cnt{display:none}}
 .ptitle{display:none;font-size:20px;font-weight:700;margin:0 0 12px}
 </style></head><body>
 <header>
@@ -80,7 +83,7 @@ nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;backgroun
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
 <button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
-<div class="stamp">Updated Fri Dec 18, 12:52 PM</div>
+<div class="stamp">Updated Fri Dec 18, 1:05 PM</div>
 </header>
 <main>
 <section data-tab="Dashboard">
@@ -154,7 +157,8 @@ nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;backgroun
 <section data-tab="New Agent Onboarding">
 <div class="ob-top"><div class="card"><b id="ob-n"></b><span>tasks done</span><div class="ob-bar"><i id="ob-bar"></i></div></div><div class="card"><b id="ob-days"></b><span>days to Jan 4 start</span></div><div class="card"><b id="ob-od"></b><span>overdue</span></div><div class="card"><b id="ob-bl"></b><span>blocked</span></div></div>
 <div class="card ob-next"><h2 style="margin-bottom:4px">Do next</h2><ul class="chk" id="ob-next"></ul></div>
-<div class="ob-chips" id="ob-own"></div><div class="ob-chips" id="ob-wave"></div>
+<div class="ob-f"><b>Owner</b><div class="ob-chips" id="ob-own"></div><b>Group</b><div class="ob-chips" id="ob-grp"></div><b>Status</b><div class="ob-chips" id="ob-stat"></div><b>Due</b><div class="row"><div class="ob-chips" id="ob-quick"></div><label>From <input type="date" id="ob-from"></label><label>To <input type="date" id="ob-to"></label></div><b>Sort by</b><div class="row"><select id="ob-sort"><option>Due date</option><option>Owner</option><option>Group</option><option>Task name</option></select></div></div>
+<p class="ob-cnt"><span id="ob-cnt"></span><button class="ob-clr" id="ob-clr">Clear filters</button></p>
 <div class="card"><ul class="chk" id="ob-list"></ul></div>
 <p class="sub">Steve Stone, new agent, first day Mon Jan 4, 2027. Owners and dates are proposals from the PLACE ops checklist. Checks save in this browser only. The flag marks a task blocked.</p>
 </section>
@@ -298,7 +302,8 @@ const OB=[{"g":"Team email","t":"Create Team Email Account for Agent","o":"Raine
 const OBW={"2026-12-23":"By Wed 12/23","2026-12-30":"By Wed 12/30","2027-01-04":"Jan 4 to 5","2027-01-05":"Jan 4 to 5","2027-01-08":"By Fri 1/8","2027-01-15":"By Fri 1/15"};
 OB.forEach((t,i)=>{t.i=i;t.w=t.d?(OBW[t.d]||t.d):"As it happens"});
 const obWaves=[...new Set(OB.map(t=>t.w))];
-let obO="All",obWv="All";
+let obO="All",obG="All",obS="All",obQ="All dates",obSort="Due date";
+const obGroups=[...new Set(OB.map(t=>t.g))];
 const obDone=t=>!!st["ob:"+t.i],obBlk=t=>!!st["obb:"+t.i];
 const obOver=t=>t.d&&!obDone(t)&&new Date(t.d+"T23:59:59")<new Date();
 const obFmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"when it happens";
@@ -317,9 +322,20 @@ document.getElementById("ob-od").textContent=OB.filter(obOver).length;document.g
 const nx=document.getElementById("ob-next");nx.innerHTML="";
 const open=OB.filter(t=>!obDone(t)&&t.d).sort((a,b)=>(obBlk(b)-obBlk(a))||(a.d>b.d?1:a.d<b.d?-1:a.i-b.i));
 open.slice(0,3).forEach(t=>nx.appendChild(obRow(t)));if(!open.length){const li=document.createElement("li");li.textContent="All dated tasks are done.";nx.appendChild(li)}
-obChips("ob-own",["All","Raine","Jim","Steve"],()=>obO,v=>obO=v);obChips("ob-wave",["All",...obWaves],()=>obWv,v=>obWv=v);
-const ul=document.getElementById("ob-list");ul.innerHTML="";
-OB.filter(t=>(obO==="All"||t.o===obO)&&(obWv==="All"||t.w===obWv)).sort((a,b)=>obDone(a)-obDone(b)).forEach(t=>ul.appendChild(obRow(t)))}
+obChips("ob-own",["All","Raine","Jim","Steve"],()=>obO,v=>obO=v);obChips("ob-grp",["All",...obGroups],()=>obG,v=>obG=v);obChips("ob-stat",["All","To do","Done","Blocked"],()=>obS,v=>obS=v);obChips("ob-quick",["All dates","Overdue","Next 7 days","Next 14 days","No date"],()=>obQ,v=>{obQ=v;document.getElementById("ob-from").value="";document.getElementById("ob-to").value=""});
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const td=new Date();td.setHours(0,0,0,0);const todayS=iso(td),p7=new Date(td.getTime()+7*864e5),p14=new Date(td.getTime()+14*864e5);
+const fr=document.getElementById("ob-from").value,to=document.getElementById("ob-to").value;
+const own=["Raine","Jim","Steve"];
+let f=OB.filter(t=>(obO==="All"||t.o===obO)&&(obG==="All"||t.g===obG)&&(obS==="All"||(obS==="Done"?obDone(t):obS==="Blocked"?(!obDone(t)&&obBlk(t)):!obDone(t)))&&
+(obQ==="All dates"||(obQ==="No date"?!t.d:obQ==="Overdue"?obOver(t):(t.d&&t.d>=todayS&&t.d<=iso(obQ==="Next 7 days"?p7:p14))))&&(!fr&&!to||(t.d&&(!fr||t.d>=fr)&&(!to||t.d<=to))));
+const dk=t=>t.d||"9999";
+f.sort((a,b)=>obSort==="Owner"?own.indexOf(a.o)-own.indexOf(b.o)||(dk(a)>dk(b)?1:-1):obSort==="Group"?(a.g>b.g?1:a.g<b.g?-1:(dk(a)>dk(b)?1:-1)):obSort==="Task name"?a.t.localeCompare(b.t):(dk(a)>dk(b)?1:dk(a)<dk(b)?-1:a.i-b.i));
+const ul=document.getElementById("ob-list");ul.innerHTML="";f.forEach(t=>ul.appendChild(obRow(t)));
+document.getElementById("ob-cnt").textContent="Showing "+f.length+" of "+OB.length+" tasks";}
+['ob-from','ob-to'].forEach(id=>document.getElementById(id).onchange=()=>{obQ="All dates";obRender()});
+document.getElementById("ob-sort").onchange=e=>{obSort=e.target.value;obRender()};
+document.getElementById("ob-clr").onclick=()=>{obO=obG=obS="All";obQ="All dates";obSort="Due date";document.getElementById("ob-sort").value="Due date";document.getElementById("ob-from").value="";document.getElementById("ob-to").value="";obRender()};
 obRender();
 const DBNEED=[["BEFORE 2:30 PM","Laura approves the radio script","Script A, first person. Then send Sarah the final. Laura records at 2:30."],["THIS AFTERNOON","Staples: postcard reply","Price, pickup time, 9x6 OK. Call the store if nothing by afternoon."],["BY THU DEC 24, 3 PM","Fix and approve your timecard","Out time to 3:30 PM on 12/16, 12/17 and 12/18, then Approve in ADP."]];
 const DBTILES=[["Projects",()=>{const c={Now:0,Next:0,Later:0};proj.forEach((r,i)=>{c[st["p:"+r[0]]||st["p"+i]||r[2]]++});return c.Now+" Now, "+c.Next+" Next, "+c.Later+" Later."}],["Waiting on",()=>"Staples, HR, Laura on the radio script."],["Place",()=>{let n=0;const d=new Date(2026,11,10),t=new Date();t.setHours(0,0,0,0);for(;d<=t;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6)n++}return "Review day "+Math.min(n,30)+" of 30. Daily email to Laura."}],["This week",()=>"Radio recording today at 2:30."],["Success",()=>"Draft goals, Laura confirms."],["Parking",()=>"Ideas and loose ends for later."]];
