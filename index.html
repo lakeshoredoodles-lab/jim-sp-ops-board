@@ -57,6 +57,12 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 .ob-t small{display:block;color:var(--mut);font-size:13.5px}.ob-t .od{color:var(--one);font-weight:700}.ob-t.blk{background:#fff5f5}.ob-t .fl{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:13px;padding:2px 8px;color:var(--mut);white-space:nowrap}.ob-t.blk .fl{background:var(--one);color:#fff;border-color:var(--one)}
 @media(max-width:760px){.ob-top{grid-template-columns:1fr 1fr}}
 @media print{.ob-chips,.fl{display:none}}
+.db-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:18px}.db-h h1{margin:2px 0 0;font-size:32px;line-height:1.15}.db-h .k{font-size:14px;color:var(--mut);font-weight:500}
+.db-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.db-need .card{padding:18px 20px}.db-need .t{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mut)}.db-need .hd{font-size:20px;font-weight:700;line-height:1.25;margin:6px 0}.db-need p{margin:0;font-size:14.5px;color:#4b5563}.db-need .card.first{border:2px solid var(--one)}.db-need .card.first .t{color:var(--one)}
+.db-ob{display:flex;flex-wrap:wrap;gap:28px;padding:24px 28px;margin-bottom:22px}.db-ob>div{flex:1 1 320px;min-width:0}.db-ob .nm{font-size:26px;font-weight:700;margin:4px 0}.db-own{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px}.db-own b{width:56px}.db-own .ob-bar{flex:1;margin:0;height:8px}.db-own span{width:56px;text-align:right;color:var(--mut)}
+.db-go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;border:0;cursor:pointer;margin-top:8px}
+.db-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.db-tile{text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:92px;cursor:pointer;color:var(--ink)}.db-tile:hover{border-color:var(--acc)}.db-tile b{display:block;font-size:16px;margin-bottom:4px}.db-tile span{color:var(--mut);font-size:14px}
+@media(max-width:760px){.db-need,.db-tiles{grid-template-columns:1fr}}
 .ptitle{display:none;font-size:20px;font-weight:700;margin:0 0 12px}
 </style></head><body>
 <header>
@@ -64,9 +70,20 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
 <button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
-<div class="stamp">Updated Fri Dec 18, 12:40 PM</div>
+<div class="stamp">Updated Fri Dec 18, 12:45 PM</div>
 </header>
 <main>
+<section data-tab="Dashboard">
+<div class="db-h"><div><div class="k">Strategic Partners Team, Operations</div><h1 id="db-date"></h1></div><button class="db-go" onclick="goTab('New Agent Onboarding')">New Agent Onboarding</button></div>
+<h2>Needs you today</h2>
+<div class="db-need" id="db-need"></div>
+<div class="card db-ob"><div><h2 style="margin:0">New Agent Onboarding</h2><div class="nm">Steve Stone</div><div class="sub" style="margin:0" id="db-sub"></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:14px"><span id="db-n"></span><span style="color:var(--mut);font-weight:500" id="db-flags"></span></div><div class="ob-bar"><i id="db-bar"></i></div><div id="db-owners" style="margin-top:6px"></div></div>
+<div><h2 style="margin-bottom:4px">Do next</h2><ul class="chk" id="db-next"></ul><button class="db-go" onclick="goTab('New Agent Onboarding')">Open full checklist</button></div></div>
+<h2>Jump to</h2>
+<div class="db-tiles" id="db-tiles"></div>
+</section>
+
 
 <section data-tab="Today">
 <p class="quick"><b>&#10003; Done Thu:</b> Script Book v1.1 (95 scripts) and its phone version are live, the binder cover and new-agent onboarding packet are built, and the Dawn Nowak paper-file project is in Brivity.</p>
@@ -124,7 +141,7 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 </ul></div>
 </section>
 
-<section data-tab="Steve Onboarding">
+<section data-tab="New Agent Onboarding">
 <div class="ob-top"><div class="card"><b id="ob-n"></b><span>tasks done</span><div class="ob-bar"><i id="ob-bar"></i></div></div><div class="card"><b id="ob-days"></b><span>days to Jan 4 start</span></div><div class="card"><b id="ob-od"></b><span>overdue</span></div><div class="card"><b id="ob-bl"></b><span>blocked</span></div></div>
 <div class="card ob-next"><h2 style="margin-bottom:4px">Do next</h2><ul class="chk" id="ob-next"></ul></div>
 <div class="ob-chips" id="ob-own"></div><div class="ob-chips" id="ob-wave"></div>
@@ -283,7 +300,7 @@ if(t.n)sm.append(" \u00b7 "+t.n);sp.appendChild(sm);
 const f=document.createElement("button");f.className="fl";f.textContent=obBlk(t)?"Blocked":"\u2691 Block";f.onclick=()=>{if(obBlk(t))delete st["obb:"+t.i];else st["obb:"+t.i]=true;save();obRender()};
 li.append(c,sp);if(!obDone(t))li.appendChild(f);return li}
 function obChips(id,opts,get,set){const d=document.getElementById(id);d.innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.textContent=o;b.className=get()===o?"on":"";b.onclick=()=>{set(o);obRender()};d.appendChild(b)})}
-function obRender(){const n=OB.length,dn=OB.filter(obDone).length;
+function obRender(){try{dbRender()}catch(e){}const n=OB.length,dn=OB.filter(obDone).length;
 document.getElementById("ob-n").textContent=dn+" of "+n;document.getElementById("ob-bar").style.width=(dn/n*100)+"%";
 const s=new Date("2027-01-04T00:00:00"),t0=new Date();t0.setHours(0,0,0,0);document.getElementById("ob-days").textContent=Math.ceil((s-t0)/864e5);
 document.getElementById("ob-od").textContent=OB.filter(obOver).length;document.getElementById("ob-bl").textContent=OB.filter(t=>!obDone(t)&&obBlk(t)).length;
@@ -294,6 +311,20 @@ obChips("ob-own",["All","Raine","Jim","Steve"],()=>obO,v=>obO=v);obChips("ob-wav
 const ul=document.getElementById("ob-list");ul.innerHTML="";
 OB.filter(t=>(obO==="All"||t.o===obO)&&(obWv==="All"||t.w===obWv)).sort((a,b)=>obDone(a)-obDone(b)).forEach(t=>ul.appendChild(obRow(t)))}
 obRender();
+const DBNEED=[["BEFORE 2:30 PM","Laura approves the radio script","Script A, first person. Then send Sarah the final. Laura records at 2:30."],["THIS AFTERNOON","Staples: postcard reply","Price, pickup time, 9x6 OK. Call the store if nothing by afternoon."],["BY THU DEC 24, 3 PM","Fix and approve your timecard","Out time to 3:30 PM on 12/16, 12/17 and 12/18, then Approve in ADP."]];
+const DBTILES=[["Projects",()=>{const c={Now:0,Next:0,Later:0};proj.forEach((r,i)=>{c[st["p:"+r[0]]||st["p"+i]||r[2]]++});return c.Now+" Now, "+c.Next+" Next, "+c.Later+" Later."}],["Waiting on",()=>"Staples, HR, Laura on the radio script."],["Place",()=>{let n=0;const d=new Date(2026,11,10),t=new Date();t.setHours(0,0,0,0);for(;d<=t;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6)n++}return "Review day "+Math.min(n,30)+" of 30. Daily email to Laura."}],["This week",()=>"Radio recording today at 2:30."],["Success",()=>"Draft goals, Laura confirms."],["Parking",()=>"Ideas and loose ends for later."]];
+function goTab(n){go(secs.findIndex(s=>s.dataset.tab===n))}
+function dbMk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function dbRender(){document.getElementById("db-date").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+const nd=document.getElementById("db-need");nd.innerHTML="";DBNEED.forEach((x,i)=>{const c=dbMk("div","card"+(i?"":" first"));c.append(dbMk("div","t",x[0]),dbMk("div","hd",x[1]),dbMk("p",null,x[2]));nd.appendChild(c)});
+const n=OB.length,dn=OB.filter(obDone).length,t0=new Date();t0.setHours(0,0,0,0);
+document.getElementById("db-sub").textContent="New agent, first day Mon Jan 4, 2027. "+Math.ceil((new Date("2027-01-04T00:00:00")-t0)/864e5)+" days out.";
+document.getElementById("db-n").textContent=dn+" of "+n+" tasks done";document.getElementById("db-bar").style.width=(dn/n*100)+"%";
+document.getElementById("db-flags").textContent=OB.filter(obOver).length+" overdue, "+OB.filter(t=>!obDone(t)&&obBlk(t)).length+" blocked";
+const ow=document.getElementById("db-owners");ow.innerHTML="";["Raine","Jim","Steve"].forEach(p=>{const m=OB.filter(t=>t.o===p),d=m.filter(obDone).length;const r=dbMk("div","db-own");const bar=dbMk("div","ob-bar");const i=document.createElement("i");i.style.width=(d/m.length*100)+"%";bar.appendChild(i);r.append(dbMk("b",null,p),bar,dbMk("span",null,d+" of "+m.length));ow.appendChild(r)});
+const nx=document.getElementById("db-next");nx.innerHTML="";OB.filter(t=>!obDone(t)&&t.d).sort((a,b)=>(obBlk(b)-obBlk(a))||(a.d>b.d?1:a.d<b.d?-1:a.i-b.i)).slice(0,3).forEach(t=>nx.appendChild(obRow(t)));
+const tl=document.getElementById("db-tiles");tl.innerHTML="";DBTILES.forEach(x=>{const b=dbMk("button","db-tile");b.append(dbMk("b",null,x[0]),dbMk("span",null,x[1]()));b.onclick=()=>goTab(x[0]);tl.appendChild(b)})}
+dbRender();
 const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");let cur=0;
 secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.tab;b.onclick=()=>go(i);nav.appendChild(b)});
 function go(i){cur=(i+secs.length)%secs.length;secs.forEach((s,j)=>s.classList.toggle("on",j===cur));[...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));try{history.replaceState(null,"","#"+encodeURIComponent(secs[cur].dataset.tab))}catch(e){}}
