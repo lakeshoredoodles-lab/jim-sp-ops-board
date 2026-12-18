@@ -63,6 +63,16 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 .db-go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;border:0;cursor:pointer;margin-top:8px}
 .db-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.db-tile{text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:92px;cursor:pointer;color:var(--ink)}.db-tile:hover{border-color:var(--acc)}.db-tile b{display:block;font-size:16px;margin-bottom:4px}.db-tile span{color:var(--mut);font-size:14px}
 @media(max-width:760px){.db-need,.db-tiles{grid-template-columns:1fr}}
+body{flex-direction:row}
+header{flex-direction:column;align-items:stretch;gap:6px;width:268px;flex:none;padding:22px 14px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
+header h1{padding:0 14px 14px;margin:0}
+nav{flex:none;flex-direction:column;gap:4px;overflow:visible}
+nav button{display:flex;justify-content:space-between;align-items:center;min-height:44px;border:0;border-radius:10px;padding:0 14px;text-align:left;font-size:15px}
+nav button:hover{background:#e6ebf2}nav button.on{background:#e6ebf2;color:var(--ink);font-weight:600}
+nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;background:var(--acc);color:#fff;font-weight:600;margin-bottom:10px}nav button.nbp.on{background:var(--acc);color:#fff}nav button.nbp:hover{background:#1e40af}
+.nbb{background:#fff;color:var(--acc);border-radius:999px;padding:2px 9px;font-size:13px}
+.arrows{display:flex;gap:6px;padding:10px 14px 0}.arrows button{margin:0}.prbtn{margin:0 14px}.stamp{padding:6px 14px 0;white-space:normal}
+@media(max-width:760px){body{flex-direction:column}header{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}header h1{padding:0}nav{flex-direction:row;overflow-x:auto;flex:1 1 100%}nav button{white-space:nowrap}.nbp{margin-bottom:0}}
 .ptitle{display:none;font-size:20px;font-weight:700;margin:0 0 12px}
 </style></head><body>
 <header>
@@ -70,7 +80,7 @@ select{font:inherit;font-size:14px;padding:2px 4px;border:1px solid var(--line);
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
 <button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
-<div class="stamp">Updated Fri Dec 18, 12:45 PM</div>
+<div class="stamp">Updated Fri Dec 18, 12:52 PM</div>
 </header>
 <main>
 <section data-tab="Dashboard">
@@ -320,13 +330,15 @@ const nd=document.getElementById("db-need");nd.innerHTML="";DBNEED.forEach((x,i)
 const n=OB.length,dn=OB.filter(obDone).length,t0=new Date();t0.setHours(0,0,0,0);
 document.getElementById("db-sub").textContent="New agent, first day Mon Jan 4, 2027. "+Math.ceil((new Date("2027-01-04T00:00:00")-t0)/864e5)+" days out.";
 document.getElementById("db-n").textContent=dn+" of "+n+" tasks done";document.getElementById("db-bar").style.width=(dn/n*100)+"%";
-document.getElementById("db-flags").textContent=OB.filter(obOver).length+" overdue, "+OB.filter(t=>!obDone(t)&&obBlk(t)).length+" blocked";
+{const bg=document.getElementById("nb-badge");if(bg)bg.textContent=dn+"/"+n}document.getElementById("db-flags").textContent=OB.filter(obOver).length+" overdue, "+OB.filter(t=>!obDone(t)&&obBlk(t)).length+" blocked";
 const ow=document.getElementById("db-owners");ow.innerHTML="";["Raine","Jim","Steve"].forEach(p=>{const m=OB.filter(t=>t.o===p),d=m.filter(obDone).length;const r=dbMk("div","db-own");const bar=dbMk("div","ob-bar");const i=document.createElement("i");i.style.width=(d/m.length*100)+"%";bar.appendChild(i);r.append(dbMk("b",null,p),bar,dbMk("span",null,d+" of "+m.length));ow.appendChild(r)});
 const nx=document.getElementById("db-next");nx.innerHTML="";OB.filter(t=>!obDone(t)&&t.d).sort((a,b)=>(obBlk(b)-obBlk(a))||(a.d>b.d?1:a.d<b.d?-1:a.i-b.i)).slice(0,3).forEach(t=>nx.appendChild(obRow(t)));
 const tl=document.getElementById("db-tiles");tl.innerHTML="";DBTILES.forEach(x=>{const b=dbMk("button","db-tile");b.append(dbMk("b",null,x[0]),dbMk("span",null,x[1]()));b.onclick=()=>goTab(x[0]);tl.appendChild(b)})}
 dbRender();
 const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");let cur=0;
 secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.tab;b.onclick=()=>go(i);nav.appendChild(b)});
+const nbp=[...nav.children].find(b=>b.textContent==="New Agent Onboarding");if(nbp){nbp.classList.add("nbp");const bd=document.createElement("span");bd.className="nbb";bd.id="nb-badge";nbp.appendChild(bd)}
+dbRender();
 function go(i){cur=(i+secs.length)%secs.length;secs.forEach((s,j)=>s.classList.toggle("on",j===cur));[...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));try{history.replaceState(null,"","#"+encodeURIComponent(secs[cur].dataset.tab))}catch(e){}}
 document.getElementById("pr").onclick=()=>window.print();
 secs.forEach(x=>{const t=document.createElement("div");t.className="ptitle";t.textContent="Jim SP Ops Board: "+x.dataset.tab+" ("+document.querySelector(".stamp").textContent+")";x.prepend(t)});
