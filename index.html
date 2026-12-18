@@ -69,8 +69,8 @@ header h1{padding:0 14px 14px;margin:0}
 nav{flex:none;flex-direction:column;gap:4px;overflow:visible}
 nav button{display:flex;justify-content:space-between;align-items:center;min-height:44px;border:0;border-radius:10px;padding:0 14px;text-align:left;font-size:15px}
 nav button:hover{background:#e6ebf2}nav button.on{background:#e6ebf2;color:var(--ink);font-weight:600}
-nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;background:var(--acc);color:#fff;font-weight:600;margin-bottom:10px}nav button.nbp.on{background:var(--acc);color:#fff}nav button.nbp:hover{background:#1e40af}
-.nbb{background:#fff;color:var(--acc);border-radius:999px;padding:2px 9px;font-size:13px}
+nav button.nbp{order:-1}nav button.dsh{order:-2}
+.nbb{background:#e4e9f0;color:var(--ink);border-radius:999px;padding:2px 9px;font-size:13px}
 .arrows{display:flex;gap:6px;padding:10px 14px 0}.arrows button{margin:0}.prbtn{margin:0 14px}.stamp{padding:6px 14px 0;white-space:normal}
 @media(max-width:760px){body{flex-direction:column}header{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}header h1{padding:0}nav{flex-direction:row;overflow-x:auto;flex:1 1 100%}nav button{white-space:nowrap}.nbp{margin-bottom:0}}
 .ob-tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ob-tb input[type=search],.ob-tb select,.ob-tb input[type=date]{font:inherit;font-size:14.5px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}.ob-tb input[type=search]{flex:1 1 180px;min-width:150px}
@@ -85,16 +85,16 @@ nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;backgroun
 <nav id="nav"></nav>
 <div class="arrows"><button id="prev" title="Left arrow key">&#8249;</button> <button id="next" title="Right arrow key">&#8250;</button></div>
 <button id="pr" class="prbtn" title="Print this tab">&#128424; Print tab</button>
-<div class="stamp">Updated Fri Dec 18, 1:15 PM</div>
+<div class="stamp">Updated Fri Dec 18, 1:25 PM</div>
 </header>
 <main>
 <section data-tab="Dashboard">
-<div class="db-h"><div><div class="k">Strategic Partners Team, Operations</div><h1 id="db-date"></h1></div><button class="db-go" onclick="goTab('New Agent Onboarding')">New Agent Onboarding</button></div>
+<div class="db-h"><div><div class="k">Strategic Partners Team, Operations</div><h1 id="db-date"></h1></div><button class="db-go" onclick="goTab('Agent Onboarding')">New Agent Onboarding</button></div>
 <h2>Needs you today</h2>
 <div class="db-need" id="db-need"></div>
 <div class="card db-ob"><div><h2 style="margin:0">New Agent Onboarding</h2><div class="nm">Steve Stone</div><div class="sub" style="margin:0" id="db-sub"></div>
 <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:14px"><span id="db-n"></span><span style="color:var(--mut);font-weight:500" id="db-flags"></span></div><div class="ob-bar"><i id="db-bar"></i></div><div id="db-owners" style="margin-top:6px"></div></div>
-<div><h2 style="margin-bottom:4px">Do next</h2><ul class="chk" id="db-next"></ul><button class="db-go" onclick="goTab('New Agent Onboarding')">Open full checklist</button></div></div>
+<div><h2 style="margin-bottom:4px">Do next</h2><ul class="chk" id="db-next"></ul><button class="db-go" onclick="goTab('Agent Onboarding')">Open full checklist</button></div></div>
 <h2>Jump to</h2>
 <div class="db-tiles" id="db-tiles"></div>
 </section>
@@ -156,7 +156,7 @@ nav button.nbp{order:-1;gap:8px;padding:0 10px 0 14px;font-size:14.5px;backgroun
 </ul></div>
 </section>
 
-<section data-tab="New Agent Onboarding">
+<section data-tab="Agent Onboarding">
 <div class="ob-top"><div class="card"><b id="ob-n"></b><span>tasks done</span><div class="ob-bar"><i id="ob-bar"></i></div></div><div class="card"><b id="ob-days"></b><span>days to Jan 4 start</span></div><div class="card"><b id="ob-od"></b><span>overdue</span></div><div class="card"><b id="ob-bl"></b><span>blocked</span></div></div>
 <div class="card ob-next"><h2 style="margin-bottom:4px">Do next</h2><ul class="chk" id="ob-next"></ul></div>
 <div class="ob-tb"><input type="search" id="ob-q" placeholder="Search tasks" aria-label="Search tasks"><select id="ob-fo" aria-label="Owner"></select><select id="ob-fg" aria-label="Group"></select><select id="ob-fs" aria-label="Status"></select><select id="ob-fd" aria-label="Due"></select><span id="ob-rng" style="display:none"><input type="date" id="ob-from" aria-label="From date"> to <input type="date" id="ob-to" aria-label="To date"></span></div>
@@ -363,7 +363,7 @@ const tl=document.getElementById("db-tiles");tl.innerHTML="";DBTILES.forEach(x=>
 dbRender();
 const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");let cur=0;
 secs.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.dataset.tab;b.onclick=()=>go(i);nav.appendChild(b)});
-const nbp=[...nav.children].find(b=>b.textContent==="New Agent Onboarding");if(nbp){nbp.classList.add("nbp");const bd=document.createElement("span");bd.className="nbb";bd.id="nb-badge";nbp.appendChild(bd)}
+const dsh=[...nav.children].find(b=>b.textContent==="Dashboard");if(dsh)dsh.classList.add("dsh");const nbp=[...nav.children].find(b=>b.textContent==="Agent Onboarding");if(nbp){nbp.classList.add("nbp");const bd=document.createElement("span");bd.className="nbb";bd.id="nb-badge";nbp.appendChild(bd)}
 dbRender();
 function go(i){cur=(i+secs.length)%secs.length;secs.forEach((s,j)=>s.classList.toggle("on",j===cur));[...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));try{history.replaceState(null,"","#"+encodeURIComponent(secs[cur].dataset.tab))}catch(e){}}
 document.getElementById("pr").onclick=()=>window.print();
