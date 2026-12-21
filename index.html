@@ -69,7 +69,7 @@ header h1{padding:0 14px 14px;margin:0}
 nav{flex:none;flex-direction:column;gap:4px;overflow:visible}
 nav button{display:flex;justify-content:space-between;align-items:center;min-height:44px;border:0;border-radius:10px;padding:0 14px;text-align:left;font-size:15px}
 nav button:hover{background:#e6ebf2}nav button.on{background:#e6ebf2;color:var(--ink);font-weight:600}
-nav button.nbp{order:-1}nav button.dsh{order:-2}
+nav button.nbp{order:-1}nav button.occ{order:-1}nav button.dsh{order:-2}
 .nbb{background:#e4e9f0;color:var(--ink);border-radius:999px;padding:2px 9px;font-size:13px}
 .arrows{display:flex;gap:6px;padding:10px 14px 0}.arrows button{margin:0}.prbtn{margin:0 14px}.stamp{padding:6px 14px 0;white-space:normal}
 @media(max-width:760px){body{flex-direction:column}header{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}header h1{padding:0}nav{flex-direction:row;overflow-x:auto;flex:1 1 100%}nav button{white-space:nowrap}.nbp{margin-bottom:0}}
@@ -168,6 +168,13 @@ nav button.nbp{order:-1}nav button.dsh{order:-2}
 <div class="ob-tb"><span style="font-size:14px;color:var(--mut)">Group by</span><div class="seg" id="ob-seg"></div><span class="ob-cnt" style="margin:0 0 0 auto"><span id="ob-cnt"></span><button class="ob-clr" id="ob-clr">Clear filters</button></span></div>
 <div id="ob-list"></div>
 <p class="sub">Steve Stone, new agent, first day Mon Jan 4, 2027. Per Laura, Jim owns everything that is not transaction-related. Raine keeps four transaction tasks (e-signature platform, Google Form drop-downs, brokerage compliance portal, first closing date). Dates skip Dec 24, 25 and Jan 1. Checks save in this browser only. The flag marks a task blocked.</p>
+</section>
+
+<section data-tab="Ops Model Course">
+<div class="card" id="oc-top"></div>
+<div class="ob-tb"><div class="seg" id="oc-seg"></div></div>
+<div class="card"><ul class="chk" id="oc-list"></ul><details id="oc-l2" style="margin-top:10px"><summary style="cursor:pointer;color:var(--mut);font-size:14px;min-height:36px">Level 2, after Level 1 is done</summary><ul class="chk" id="oc-l2list"></ul></details></div>
+<p class="sub">Source: PLACE Operations Model Levels of Implementation checklist v6. Finish Level 1 in every pillar before Level 2. Links open in a new tab. Checks save in this browser only. Questions: opsleadership@place.com</p>
 </section>
 
 <section data-tab="Waiting on">
@@ -375,4 +382,81 @@ secs.forEach(x=>{const t=document.createElement("div");t.className="ptitle";t.te
 document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const h=decodeURIComponent(location.hash.slice(1));go(Math.max(0,secs.findIndex(s=>s.dataset.tab===h)));
+</script><script>
+(function(){
+var P="https://our.place.com/spaces/";
+var W=[
+{t:"Week 1",d:"Dec 14-18",s:"2026-12-14",n:"Culture Keeper, Time Mastery & Impact",i:[
+["Priorities & Time Management System",P+"23/operations/operations-priorities-time-management-system",1],
+["Daily priorities: set tomorrow's each night, block 5 hours a week of impact work",null,1],
+["Weekly KPI meeting with Laura",null,1],
+["Team Management auto plans library",P+"23/operations/team-management-auto-plans-library",1],
+["Operations Plan for Sphere Lead Generation",P+"23/operations/articles/operations-tools/13119/operations-plan-for-sphere-lead-generation",2]]},
+{t:"Week 2",d:"Dec 21-24",s:"2026-12-21",n:"PLACE Connection",i:[
+["Operations training hub",P+"23/operations/ops-training",1],
+["Operations Launch (1:00 PM course on Mon 12/21)",P+"23/operations/articles/essential-operations-training/223/operations-launch",1],
+["Transaction Fundamentals",P+"23/operations/articles/essential-operations-training/8051/brivity-transaction-fundamentals",1],
+["Lead Fundamentals",P+"23/operations/articles/essential-operations-training/843/brivity-lead-fundamentals",1],
+["Ops Discussion Forums",P+"23/operations/forums",1],
+["Ops Leaders calls (Tuesdays) and Friday All-PLACE calls",P+"20/calls/tuesday-ops-leadership-calls",1]]},
+{t:"Week 3",d:"Dec 28-Jan 1",s:"2026-12-28",n:"Leverage Technology",i:[
+["Transaction auto plans",P+"23/operations/transaction-auto-plans-library",1],
+["Electronic submission forms (Google Form templates)",P+"23/operations/articles/operations-tools/827/google-form-templates",1],
+["Slack/communication channels per transaction (Google Workspace best practices)",P+"23/operations/articles/operations-tools/8912/google-workspace-recommended-use-and-best-practices",1],
+["Brivity Marketer","https://www.brivitymarketer.com/v2/create-media",1],
+["Inbound and outbound referrals process",P+"23/operations/articles/talent-tools-and-resources/1229/inbound-outbound-referrals-process",1],
+["Database Coordinator Recurring Tasks",P+"23/operations/articles/team-management-auto-plans/4667/database-coordinator-recurring-tasks-3-1-auto-plan",1],
+["Marketing Coordinator Recurring Tasks",P+"23/operations/articles/team-management-auto-plans/4686/marketing-coordinator-recurring-tasks-1-3-auto-plan",1],
+["Individual Agent Scorecard",P+"23/operations/articles/operations-tools/10472/individual-agent-scorecards",1],
+["Call clients during transactions (Operations Scripts)",P+"23/operations/articles/operations-tools/10282/operations-scripts",1],
+["Lead auto plan triggers and routing (no link in the file; ask the Brivity Tech Team)",null,1],
+["Agent Dashboard in Brivity","https://app.brivity.com/agent_stats?report_tab=agentDashboard",2],
+["Orphan Buyer auto plan",P+"23/operations/articles/lead-auto-plans/542/orphan-buyer-3-0-auto-plan",2]]},
+{t:"Week 4",d:"Jan 4-8",s:"2027-01-04",n:"Impact Productivity",i:[
+["Power Ups library",P+"15/productivity/power-ups-library",1]]},
+{t:"Week 5",d:"Jan 11-15",s:"2027-01-11",n:"Impact Growth",i:[
+["Recruiter.ai",P+"7/recruiting/recruiter-ai",1],
+["Onboarding and offboarding",P+"23/operations/on-off-boarding",1],
+["Team/Agent/Staff Love Process",P+"23/operations/articles/team-culture/839/team-agent-staff-love-process",1],
+["Team Member Celebration auto plan",P+"23/operations/articles/team-management-auto-plans/561/team-member-celebration-plan-1-3-auto-plan",1],
+["Career Night invites auto plan",P+"23/operations/articles/talent-auto-plans/568/2026-place-hosted-career-night-invites-1-0-auto-plan",1],
+["Recruiting events",P+"7/recruiting/recruiting-events",2]]},
+{t:"Week 6",d:"Jan 18-22",s:"2027-01-18",n:"Systems for Scale and Close the Loyalty Gap",i:[
+["Digital Ops Playbook",P+"23/operations/articles/team-management/175/building-out-your-operations-playbook-a-step-by-step-guide",1],
+["Team Toolkit page",P+"23/operations/articles/operations-tools/2332/team-toolkit-customization-guide",1],
+["Operations Accounting Tasks auto plan",P+"23/operations/articles/team-management-auto-plans/6273/operations-accounting-tasks-1-2-auto-plan",1],
+["Operations Recurring Tasks auto plan",P+"23/operations/articles/team-management-auto-plans/6281/operations-recurring-tasks-1-9-auto-plan",1],
+["4 client events a year (Turnkey Client Event Playbook)",P+"23/operations/articles/team-event-resources/11695/turnkey-quarterly-client-events",1],
+["Team Profit Certification",P+"23/operations/articles/operations-tools/7526/team-profit-certification-for-operations",2],
+["Google Business Page",P+"23/operations/articles/branding-and-marketing/2245/google-business-page-setup-maintenance",2],
+["Social media strategy (Marketing space)",P+"68/marketing/home",2],
+["Envoy Mortgage",P+"24/envoy-mortgage/envoy-mortgage-faq",2],
+["Blueprint Title",P+"12/home/blueprint-faq",2],
+["Fiduciary Duties of a Leader",P+"23/operations/articles/vas/836/fiduciary-duties-of-a-leader",2],
+["Promise Script plan",P+"15/productivity/articles/lead-gen-wheel/962/promise-script-implementation-success-plan",2],
+["Rip Off & Duplicate glossary",P+"23/operations/articles/operations-tools/7245/rip-off-duplicate-glossary",2]]}
+];
+var td=new Date();td.setHours(0,0,0,0);var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+var now=iso(td),curW=0;W.forEach(function(w,i){if(w.s<=now)curW=i});
+var sel=curW,K=function(w,i){return "oc:"+w+":"+i};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function row(wi,i,it){var li=el("li");var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!st[K(wi,i)];cb.onchange=function(){if(cb.checked)st[K(wi,i)]=1;else delete st[K(wi,i)];save();render()};
+var sp=el("span");if(it[1]){var a=el("a",null,it[0]);a.href=it[1];a.target="_blank";a.rel="noopener";sp.appendChild(a)}else sp.textContent=it[0];li.append(cb,sp);return li}
+function render(){
+var w=W[sel],l1=[],l2=[];w.i.forEach(function(it,i){(it[2]===2?l2:l1).push([i,it])});
+var done=l1.filter(function(x){return st[K(sel,x[0])]}).length,nx=l1.filter(function(x){return !st[K(sel,x[0])]})[0];
+var top=document.getElementById("oc-top");top.innerHTML="";
+top.append(el("div","k",w.t+" of 6 \u00b7 "+w.d+(sel===curW?" \u00b7 this week":"")));
+var h=el("h2",null,w.n);h.style.margin="4px 0 0";top.appendChild(h);
+var m=el("div",null,done+" of "+l1.length+" Level 1 items done");m.style.cssText="font-size:14px;font-weight:600;margin-top:12px";top.appendChild(m);
+var bar=el("div","ob-bar");var fill=document.createElement("i");fill.style.width=(l1.length?done/l1.length*100:0)+"%";bar.appendChild(fill);top.appendChild(bar);
+if(nx){var nl=el("div",null);nl.style.marginTop="14px";nl.append(el("span",null,"Next up: "));var b=nx[1][1]?el("a",null,nx[1][0]):el("b",null,nx[1][0]);if(nx[1][1]){b.href=nx[1][1];b.target="_blank";b.rel="noopener";b.style.fontWeight="600"}nl.appendChild(b);top.appendChild(nl)}
+else if(l1.length){top.appendChild(el("div",null,"Level 1 is done for this week."))}
+var ul=document.getElementById("oc-list");ul.innerHTML="";l1.forEach(function(x){ul.appendChild(row(sel,x[0],x[1]))});
+var d=document.getElementById("oc-l2");d.style.display=l2.length?"":"none";var u2=document.getElementById("oc-l2list");u2.innerHTML="";l2.forEach(function(x){u2.appendChild(row(sel,x[0],x[1]))});
+document.getElementById("oc-seg").querySelectorAll("button").forEach(function(b,i){b.className=i===sel?"on":""})}
+var sg=document.getElementById("oc-seg");W.forEach(function(w,i){var b=el("button",null,w.t.replace("Week ","Wk ")+(i===curW?" \u2022":""));b.title=w.n;b.onclick=function(){sel=i;render()};sg.appendChild(b)});
+render();
+var nb=[].slice.call(document.getElementById("nav").children).filter(function(b){return b.textContent==="Ops Model Course"})[0];if(nb)nb.classList.add("occ");
+})();
 </script></body></html>
